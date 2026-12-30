@@ -41,6 +41,30 @@
       };
     };
 
+    idle = {
+      enable = lib.mkEnableOption "tracking how long the guest has been idle, reported by the `devbox-idle` command";
+
+      processes = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ ];
+        example = [ "claude" ];
+        description = ''
+          Names of processes that keep the guest active for as long as they
+          run, as `ps -o comm` prints them. A program behind a nixpkgs wrapper
+          is found by its plain name.
+        '';
+      };
+
+      loadThreshold = lib.mkOption {
+        type = lib.types.nullOr lib.types.numbers.nonnegative;
+        default = 0.5;
+        description = ''
+          One-minute load average above which the guest counts as active. One
+          busy process is a load of 1. null leaves load out.
+        '';
+      };
+    };
+
     nix = {
       substituters = lib.mkOption {
         type = lib.types.listOf lib.types.str;

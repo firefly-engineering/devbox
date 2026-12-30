@@ -25,8 +25,9 @@ changes; the four-phase lifecycle is what most decisions turn on.
 ```
 modules/      one nixosModules.default — base + selected hypervisor stack
 lib/          mkDevbox (nixosSystem wrapper), mkScripts (lifecycle wrappers)
-pkgs/         devbox-cli (single-binary CLI)
+pkgs/         devbox-cli (single-binary CLI), devbox-idle (guest-side idle tracker)
 examples/     in-tree smoke-test workload
+tests/        NixOS VM tests
 ```
 
 ## Where things go
@@ -82,6 +83,8 @@ nix eval --json .#nixosConfigurations.example.config.devbox.vm
                                      # sanity-check option flow
 nix build .#devbox-cli --no-link     # build the CLI (runs shellcheck)
 nix run .#devbox-cli -- help         # exercise dispatch
+nix build --no-link -L .#checks.<system>.idle-{activity,resume,build}
+                                     # VM tests of devbox.idle (Linux only)
 ```
 
 There is no Tart in CI. `init`/`update`/`up`/`down`/`rm` call `tart` at

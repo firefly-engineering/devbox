@@ -39,6 +39,10 @@
           default = devbox-cli;
         }
       );
+      # VM tests, so Linux only.
+      checks = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" ] (
+        system: nixpkgs.legacyPackages.${system}.callPackages ./tests/idle.nix { }
+      );
       apps = forSystems (
         system:
         let
